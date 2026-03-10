@@ -20,6 +20,14 @@ formulario.addEventListener("submit",async(evento)=>{
             const cidade = dados.localidade;
             const dadosGeo = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(cidade)}&count=1&language=en&format=json&countryCode=BR`);
             const dadosGeoJson = await dadosGeo.json;
+            console.log(dadosGeoJson);
+            if(dadosGeoJson.results && dadosGeoJson.length>0){
+            const {latitude,longitude} = dadosGeoJson.results[0];
+            console.log(latitude);
+            console.log(longitude);
+            }else{
+                console.log("Não entrou.")
+            }
         }       
     }catch(error){
         resultado.innerHTML("Erro ao consultar o CEP")
