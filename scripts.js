@@ -17,10 +17,11 @@ formulario.addEventListener("submit",async(evento)=>{
             resultado.innerHTML("CEP inválido");
         }else{
             resultado.innerHTML="Rua: "+dados.logradouro+"<br>"+"Bairro: "+dados.bairro+"<br>"+"Cidade: "+dados.localidade+"-"+dados.uf;
-            const cidade =
-            //https://geocoding-api.open-meteo.com/v1/search?name=Rio+do+sul&count=1&language=en&format=json&countryCode=BR
-        }
-    }catch (error){
+            const cidade = dados.localidade;
+            const dadosGeo = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(cidade)}&count=1&language=en&format=json&countryCode=BR`);
+            const dadosGeoJson = await dadosGeo.json;
+        }       
+    }catch(error){
         resultado.innerHTML("Erro ao consultar o CEP")
     }
     
